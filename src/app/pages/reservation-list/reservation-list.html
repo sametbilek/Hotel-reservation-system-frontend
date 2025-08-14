@@ -1,6 +1,14 @@
 <div class="container">
   <h2>Tüm Rezervasyonlar</h2>
 
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
   <div *ngIf="error" class="alert alert-danger">
     {{ error }}
   </div>
@@ -16,16 +24,19 @@
             <th>Giriş Tarihi</th>
             <th>Çıkış Tarihi</th>
             <th>Toplam Tutar</th>
+            <th>İşlemler</th> 
           </tr>
         </thead>
         <tbody>
-          <!-- DÜZELTME: Doğrudan özellik adları kullanılıyor -->
           <tr *ngFor="let reservation of reservations">
             <td>{{ reservation.customerFirstName }} {{ reservation.customerLastName }}</td>
             <td>{{ reservation.roomNumber || '-' }}</td>
             <td>{{ reservation.checkInDate | date:'dd.MM.yyyy' }}</td>
             <td>{{ reservation.checkOutDate | date:'dd.MM.yyyy' }}</td>
             <td>{{ reservation.totalPrice | currency:'TRY':'symbol' }}</td>
+            <td>
+              <button class="btn btn-danger btn-sm" (click)="openDeleteModal(reservation.id)">Sil</button>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -41,4 +52,15 @@
   <ng-template #loading>
     <p>Rezervasyonlar yükleniyor...</p>
   </ng-template>
+</div>
+
+<div *ngIf="showModal" class="custom-modal-backdrop">
+  <div class="custom-modal-content">
+    <h3>Rezervasyon Silme Onayı</h3>
+    <p>Bu rezervasyonu silmek istediğinizden emin misiniz?</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" (click)="cancelDelete()">İptal</button>
+      <button class="btn btn-danger" (click)="confirmDelete()">Sil</button>
+    </div>
+  </div>
 </div>

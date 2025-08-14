@@ -31,4 +31,11 @@ export class ReservationService {
       withCredentials: true 
     });
   }
+  /**
+   * Belirtilen ID'ye sahip rezervasyonu siler.
+   * @param id Silinecek rezervasyonun ID'si.
+   */
+  deleteReservation(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`,{withCredentials:true});
+  }
 }
