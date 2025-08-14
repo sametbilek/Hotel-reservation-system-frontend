@@ -1,0 +1,46 @@
+/* src/app/app.component.css */
+.main-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5%;
+  background-color: var(--primary-color);
+  color: var(--light-text-color);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.main-nav h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  margin: 1rem 0;
+}
+
+.nav-links a {
+  color: var(--light-text-color);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 10px 15px;
+  margin: 0 5px;
+  border-radius: 5px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-links a.active-link {
+  color: white;
+  font-weight: 700;
+  border-bottom: 2px solid var(--accent-color);
+}
+
+.logout-button {
+  background-color: var(--error-color);
+  box-shadow: none;
+}
+
+.logout-button:hover {
+  background-color: #a62b1e; /* Hata renginin koyu tonu */
+}

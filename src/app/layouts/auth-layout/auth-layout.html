@@ -1,0 +1,14 @@
+<header>
+  <nav class="main-nav">
+    <h1>Otel Yönetim Paneli</h1>
+    <div class="nav-links">
+      <a routerLink="/reservations/new" routerLinkActive="active-link">Yeni Rezervasyon</a>
+      <a routerLink="/reservations" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Rezervasyonları Listele</a>
+    </div>
+    <button (click)="logout()" class="logout-button">Çıkış Yap</button>
+  </nav>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

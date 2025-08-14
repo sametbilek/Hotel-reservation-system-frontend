@@ -1,0 +1,54 @@
+<div class="container">
+  <h2>Yeni Rezervasyon Oluştur</h2>
+
+  <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()">
+    <div class="form-grid">
+      <!-- Sol Sütun -->
+      <div class="form-column">
+        <div class="form-group icon">
+          <i class="fa-solid fa-user"></i>
+          <input id="customerFirstName" type="text" formControlName="customerFirstName" placeholder="Müşteri Adı">
+        </div>
+        <div class="form-group icon">
+          <i class="fa-solid fa-user"></i>
+          <input id="customerLastName" type="text" formControlName="customerLastName" placeholder="Müşteri Soyadı">
+        </div>
+        <div class="form-group icon">
+          <i class="fa-solid fa-id-card"></i>
+          <input id="tckn" type="text" formControlName="tckn" placeholder="TC Kimlik Numarası">
+        </div>
+      </div>
+
+      <!-- Sağ Sütun -->
+      <div class="form-column">
+        <div class="form-group icon">
+          <i class="fa-solid fa-door-closed"></i>
+          <!-- DÜZELTME: Oda listesi artık 'rooms$' observable'ından async pipe ile geliyor -->
+          <select id="roomNumber" formControlName="roomNumber">
+            <option value="" disabled>-- Lütfen bir oda seçin --</option>
+            <option *ngFor="let room of rooms$ | async" [value]="room.roomNumber">
+              Oda {{ room.roomNumber }} - {{ room.type }}
+            </option>
+          </select>
+        </div>
+        <div class="form-group icon">
+          <i class="fa-solid fa-calendar-day"></i>
+          <input id="checkInDate" type="date" formControlName="checkInDate">
+        </div>
+        <div class="form-group icon">
+          <i class="fa-solid fa-calendar-day"></i>
+          <input id="checkOutDate" type="date" formControlName="checkOutDate">
+        </div>
+      </div>
+    </div>
+    
+    <!-- DÜZELTME: Buton, form geçersizken veya yükleme sırasında devre dışı kalır -->
+    <button type="submit" [disabled]="reservationForm.invalid || isLoading" class="submit-button">
+      {{ isLoading ? 'Kaydediliyor...' : 'Rezervasyonu Kaydet' }}
+    </button>
+
+    <!-- DÜZELTME: Başarı ve hata mesajları için değişken adları güncellendi -->
+    <div *ngIf="successMessage" class="message success">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="message error">{{ errorMessage }}</div>
+  </form>
+</div>

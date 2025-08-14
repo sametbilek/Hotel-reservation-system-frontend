@@ -1,0 +1,42 @@
+/* src/app/pages/reservation-form/reservation-form.component.css */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.form-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; 
+}
+
+/* --- YENİ İKON STİLLERİ --- */
+.form-group {
+  position: relative;
+}
+
+.form-group .fa-solid {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 15px;
+  color: #aaa;
+  z-index: 2; /* Input'un üzerinde kalması için */
+}
+
+/* Input ve select'lere ikon için soldan boşluk ver */
+.form-group input,
+.form-group select {
+  padding-left: 45px !important; /* !important, global stili ezmek için */
+}
+
+/* Odaklanıldığında ikonu da renklendir */
+.form-group:focus-within .fa-solid {
+  color: var(--secondary-color);
+}
+/* --- STİL SONU --- */
+
+
+/* ... .submit-button ve .message stilleri aynı kalacak ... */
